@@ -14,7 +14,7 @@ More automation here would be great, but for now the process is as follows:
     $ sha512sum slurm-drmaa-${version}.tar.gz > slurm-drmaa-${version}.tar.gz.sha512
     ```
 1. Create Github release, upload dist (tarball), asc, and sum
-1. Run `/usbkey/zesty-repos/slurm-drmaa.sh` on `orval.p.galaxyproject.org` to create rpms and update yum repos.
+1. Run `/usbkey/zesty-repos/slurm-drmaa.sh` on `rochefort.p.galaxyproject.org` to create rpms and update yum repos.
 1. Update version in `slurm-drmaa/build.sh` in Starforge.
 1. Run Starforge slurm-drmaa build for Ubuntu (repeat for each supported dist) and push to test PPA:
     ```console
@@ -34,11 +34,11 @@ More automation here would be great, but for now the process is as follows:
 1. Run Starforge slurm-drmaa build for Debian (repeat for each supported dist):
     ```console
     $ ./build.sh debian:buster slurm-drmaa
-    $ rsync -avP slurm-drmaa/build.whatever/ root@orval.p.galaxyproject.org:/zones/f404b562-74a2-4948-d6bc-f4f6a00f28a8/root/home/depot/slurm-drmaa-buster
+    $ rsync -avP slurm-drmaa/build.whatever/ root@rochefort.p.galaxyproject.org:/zones/f404b562-74a2-4948-d6bc-f4f6a00f28a8/root/home/depot/slurm-drmaa-buster
     ```
 1. Push to apt repo:
     ```console
-    $ ssh root@orval.p.galaxyproject.org
+    $ ssh root@rochefort.p.galaxyproject.org
     # vmadm start f404b562-74a2-4948-d6bc-f4f6a00f28a8
     # zlogin -l depot f404b562-74a2-4948-d6bc-f4f6a00f28a8
     ```
@@ -55,7 +55,7 @@ More automation here would be great, but for now the process is as follows:
 
 ## One-time manual setup steps
 
-1. Create `zesty-repos-debian` LX-brand zone on `orval.p` from `/usbkey/zesty-repos/spec-debian.json`
+1. Create `zesty-repos-debian` LX-brand zone on `rochefort.p` from `/usbkey/zesty-repos/spec-debian.json`
 1. Added aptly repo in `/etc/apt.sources.d/aptly.list` and imported key as per instructions, installed aptly
 1. Created `/etc/aptly.conf`
 1. Created `depot` user and group
