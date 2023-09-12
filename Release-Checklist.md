@@ -14,7 +14,8 @@ More automation here would be great, but for now the process is as follows:
     $ sha512sum slurm-drmaa-${version}.tar.gz > slurm-drmaa-${version}.tar.gz.sha512
     ```
 1. Create Github release, upload dist (tarball), asc, and sum
-1. Run `/usbkey/zesty-repos/slurm-drmaa.sh` on `rochefort.p.galaxyproject.org` to create rpms and update yum repos.
+1. Run `/usbkey/zesty-repos/run-slurm.sh` on `rochefort.p.galaxyproject.org` to create rpms and update EL7 yum repos.
+1. Update version in [natefoo/misc-scripts/slurm-drmaa-rpm](https://github.com/natefoo/misc-scripts/tree/master/slurm-drmaa-rpm) `el.sh` and tun `./el.sh 8` and `./el.sh 9` to build RPMs; upload them to GH release.
 1. Update version in `slurm-drmaa/build.sh` in Starforge.
 1. Run Starforge slurm-drmaa build for Ubuntu (repeat for each supported dist) and push to test PPA:
     ```console
@@ -33,8 +34,9 @@ More automation here would be great, but for now the process is as follows:
     ```
 1. Run Starforge slurm-drmaa build for Debian (repeat for each supported dist):
     ```console
-    $ ./build.sh debian:buster slurm-drmaa
-    $ rsync -avP slurm-drmaa/build.whatever/ root@rochefort.p.galaxyproject.org:/zones/f404b562-74a2-4948-d6bc-f4f6a00f28a8/root/home/depot/slurm-drmaa-buster
+    $ codename=bookworm
+    $ ./build.sh debian:${codename} slurm-drmaa
+    $ rsync -avP slurm-drmaa/build.whatever/ root@rochefort.p.galaxyproject.org:/zones/f404b562-74a2-4948-d6bc-f4f6a00f28a8/root/home/depot/slurm-drmaa-${codename}
     ```
 1. Push to apt repo:
     ```console
@@ -42,10 +44,16 @@ More automation here would be great, but for now the process is as follows:
     # vmadm start f404b562-74a2-4948-d6bc-f4f6a00f28a8
     # zlogin -l depot f404b562-74a2-4948-d6bc-f4f6a00f28a8
     ```
+    For any new Debian releases do:
+    ```console
+    $ aptly repo create -comment="Galaxy Packages for Debian 12 (trixie)" -distribution=trixie trixie
+    ```
     Repeat for each supported dist:
     ```console
-    $ aptly repo add buster ~/slurm-drmaa-buster/
-    $ aptly publish repo buster filesystem:depot:
+    $ for codename in bookworm trixie; do 
+    >     aptly repo add ${codename} ~/slurm-drmaa-${codename}/
+    >     aptly publish repo ${codename} filesystem:depot:
+    > done
     ```
     Clean up:
     ```console
