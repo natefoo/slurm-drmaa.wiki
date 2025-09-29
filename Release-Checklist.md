@@ -46,13 +46,13 @@ More automation here would be great, but for now the process is as follows:
     ```
     For any new Debian releases do:
     ```console
-    $ aptly repo create -comment="Galaxy Packages for Debian 12 (trixie)" -distribution=trixie trixie
+    $ aptly repo create -comment="Galaxy Packages for Debian 13 (trixie)" -distribution=trixie trixie
     ```
     Repeat for each supported dist:
     ```console
     $ for codename in bookworm trixie; do 
     >     aptly repo add ${codename} ~/slurm-drmaa-${codename}/
-    >     aptly publish repo ${codename} filesystem:depot:
+    >     aptly publish update ${codename} filesystem:depot:
     > done
     ```
     Clean up:
